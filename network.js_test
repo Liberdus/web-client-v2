@@ -29,6 +29,10 @@ const network = {
     "38dbd8eb569658b2a13cef9d159e54e302da8f17", // faucet for public accounts
     "7319d66f24a4ba1f323bd487cc22ae4b5c92b5ce", // faucet for private accounts
   ],
+  // Remove once the gateway returns the public faucet's signing key.
+  "faucetSigningKeys": {
+    "38dbd8eb569658b2a13cef9d159e54e302da8f17": "04cf75682443178df6117d26f150ccbe910845493f45c6aa82939a2ade072df72a2853fb791251455be4ff7d77a15813bc7be5b226f5740b83a0ea3ebfa20fb0ce",
+  },
   "farmUrl": "https://liberdus.com/farm",
   "validatorUrl": "https://liberdus.com/validator",
   "explorerUrl": "https://exp.liberdus.com/",

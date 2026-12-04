@@ -12208,7 +12208,8 @@ async function getVerifiedChatContactKeys(address) {
 
   const keys = await chatsScreen.retrySyncRead('Signing-key lookup', address, async () => {
     const accountInfo = await queryNetwork(`/account/${longAddress(address)}`, null, true);
-    const publicKey = accountInfo?.account?.publicKey;
+    let publicKey = accountInfo?.account?.publicKey;
+    if (publicKey === '') publicKey = network.faucetSigningKeys?.[address];
     if (!publicKey) throw new Error('Signing key unavailable');
     if (!isPublicKeyForAddress(publicKey, address, generateAddress)) {
       chatsScreen.logSyncOutcome('Signing-key check', address, 'Rejected key/address mismatch');
