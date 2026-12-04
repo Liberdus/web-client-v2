@@ -13613,6 +13613,7 @@ async function processChats(chats, keys) {
           contactAddress: from,
           expectedChatId,
           networkId: network.netid,
+          publicFaucetAddress: ['Testnet', 'Devnet'].includes(network.name) ? network.faucetAddress?.[0] : undefined,
           publicKey: transactionFrom === currentUserAddress ? currentUserPublicKey : contactKeys?.public,
         };
         let validation = validateChatTransaction(tx, context, crypto);
