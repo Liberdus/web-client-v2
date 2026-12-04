@@ -2448,7 +2448,6 @@ class EvmAssetsController {
     this.summaryValue = document.getElementById('evmAssetsSummaryValue');
     this.summaryStatus = document.getElementById('evmAssetsSummaryStatus');
     document.getElementById('evmAssetsSummary').addEventListener('click', () => this.assetsModal.open());
-    document.getElementById('openAssets').addEventListener('click', () => this.assetsModal.open());
     this.loaded = true;
   }
 

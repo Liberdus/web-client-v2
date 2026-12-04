@@ -3302,9 +3302,8 @@ export const intentsActivity = new IntentsActivity();
 // The Multichain screens: the wallet surface for balances the verifier holds
 // for the account rather than on each asset's own chain.
 //
-// Shaped after the EVM Assets modal in evm-assets.js -- own menu entry, own
-// screens, tap an asset for detail -- because that is the pattern this wallet
-// already uses for assets that are not the native Liberdus balance.
+// Like EVM Assets, these screens open from the Wallet summary and show asset
+// details when you select an asset.
 //
 // Receive, Withdraw and Swap are separate screens rather than panels that open
 // underneath the balance. Each is a task with its own focus, and stacking them
@@ -5512,8 +5511,6 @@ class MultichainController {
     this.summaryValue = document.getElementById('multichainSummaryValue');
     this.summaryStatus = document.getElementById('multichainSummaryStatus');
 
-    document.getElementById('openMultichain')
-      .addEventListener('click', () => this.assetsModal.open());
     this.summaryButton?.addEventListener('click', () => this.assetsModal.open());
 
     this.loaded = true;
