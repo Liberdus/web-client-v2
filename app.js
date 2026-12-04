@@ -13562,7 +13562,6 @@ function syncChatTabNotificationBubble() {
 
 // Actually payments also appear in the chats, so we can add these to
 async function processChats(chats, keys) {
-  const syncAccount = myAccount;
   const avatarOwner = MediaCacheOwnership.getOwnerKey();
   let newTimestamp = 0;
   const timestamp = myAccount.chatTimestamp || 0;
@@ -13598,7 +13597,7 @@ async function processChats(chats, keys) {
       if (!res?.messages || typeof res.messages !== 'object') throw new Error('Message history unavailable');
       return res.messages;
     });
-    if (myAccount !== syncAccount) return;
+    if (!myAccount) return;
     if (messages) {
       let contactKeys; // Resolve once, only if an inbound transaction needs a signing key.
       const verifiedMessages = [];
@@ -13619,7 +13618,7 @@ async function processChats(chats, keys) {
         let validation = validateChatTransaction(tx, context, crypto);
         if (validation.reason === 'public_key_unavailable' && contactKeys === undefined) {
           contactKeys = await getVerifiedChatContactKeys(from);
-          if (myAccount !== syncAccount) return;
+          if (!myAccount) return;
           if (contactKeys) {
             context.publicKey = contactKeys.public;
             validation = validateChatTransaction(tx, context, crypto);
@@ -13721,7 +13720,7 @@ async function processChats(chats, keys) {
           const statusContact = myData.contacts[statusContactAddress];
           if (txFrom !== currentUserAddress && !statusContact.username && tx.username) {
             const verifiedUsername = await getVerifiedUsername(tx.username, txFrom, getUsernameAddress);
-            if (myAccount !== syncAccount) return;
+            if (!myAccount) return;
             if (verifiedUsername) {
               statusContact.username = verifiedUsername;
             } else {
@@ -13770,7 +13769,7 @@ async function processChats(chats, keys) {
           }
           else if (payload.encrypted) {
             await ensureContactKeys(from);
-            if (myAccount !== syncAccount) return;
+            if (!myAccount) return;
             if (!myData.contacts[from]?.public) {
               console.warn(`no public key found for sender ${sender}`);
               continue;
@@ -14106,7 +14105,7 @@ async function processChats(chats, keys) {
             const senderInfo = cleanSenderInfo(payload.senderInfo);
             if (!contact.username) {
               const username = await chatsScreen.verifySyncUsername(senderInfo.username, tx.from, txidHex);
-              if (myAccount !== syncAccount) return;
+              if (!myAccount) return;
               if (!username) continue;
               contact.username = username;
             }
@@ -14121,7 +14120,7 @@ async function processChats(chats, keys) {
                   try {
                     // Save blob under the server-provided avatar id
                     await contactAvatarCache.save(avatarId, blob, avatarOwner);
-                    if (myAccount !== syncAccount) return;
+                    if (!myAccount) return;
                     contact.avatarId = avatarId;
                     contact.hasAvatar = true;
                     // If contact provided a new avatar, prefer their sent avatar
@@ -14258,7 +14257,7 @@ async function processChats(chats, keys) {
           }
           else if (payload.encrypted) {
             await ensureContactKeys(from);
-            if (myAccount !== syncAccount) return;
+            if (!myAccount) return;
             if (!myData.contacts[from]?.public) {
               console.warn(`no public key found for sender ${sender}`);
               continue;
@@ -14286,7 +14285,7 @@ async function processChats(chats, keys) {
             const senderInfo = cleanSenderInfo(payload.senderInfo);
             if (!contact.username) {
               const username = await chatsScreen.verifySyncUsername(senderInfo.username, tx.from, txidHex);
-              if (myAccount !== syncAccount) return;
+              if (!myAccount) return;
               if (!username) continue;
               contact.username = username;
             }
@@ -14300,7 +14299,7 @@ async function processChats(chats, keys) {
                 .then(async blob => {
                   try {
                     await contactAvatarCache.save(avatarId, blob, avatarOwner);
-                    if (myAccount !== syncAccount) return;
+                    if (!myAccount) return;
                     contact.avatarId = avatarId;
                     contact.hasAvatar = true;
                     // If contact provided a new avatar, prefer their sent avatar
