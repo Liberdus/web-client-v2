@@ -1,5 +1,18 @@
 Before removing or renaming an identifier, search the repo for references and update any affected uses.
 
+# Online sign-out
+
+`MenuModal.handleSignOut()` saves state and calls `clearMyData()`, which clears
+`myAccount` and `myData`. It then awaits native notification setup and the
+version check before navigating with `window.location.replace()` if the app is
+still online. The next sign-in runs on the new page.
+
+Pending chat work can resume between clearing the account and navigation. A null
+check such as `if (!myAccount) return;` covers this window before accessing active
+account state after an `await`. Reuse an existing guard if it covers that access.
+Reserve account identity checks for flows in scope that can replace the account
+within the same page.
+
 # Client regression tests
 
 Before changing behavior or creating a PR, read
