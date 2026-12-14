@@ -1407,10 +1407,6 @@ export function validateChatTransaction(transaction, context, crypto) {
     return { ok: false, reason: 'unencrypted_message' };
   }
 
-  // Temporary until both networks return the public faucet's signing key.
-  if (transaction.type === 'transfer' && transactionFrom !== currentAddress && transactionFrom === context.publicFaucetAddress) {
-    return { ok: true, txid: getUnsignedTransactionId(transaction, crypto) };
-  }
   const signatureOwner = transaction.sign?.owner;
   try {
     if (normalizeAddress(signatureOwner) !== transactionFrom) {
